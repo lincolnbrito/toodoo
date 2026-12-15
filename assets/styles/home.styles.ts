@@ -49,7 +49,7 @@ export const createHomeStyles = (colors: ColorScheme) => {
       color: colors.text,
     },
     subtitle: {
-      fontSize: 17,
+      fontSize: 14,
       fontWeight: "500",
       color: colors.textMuted,
     },
