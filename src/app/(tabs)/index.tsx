@@ -3,11 +3,11 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 const Index = () => {
   const { toggleDarkMode } = useTheme();
+
   return (
     <View style={styles.container}>
-      <Text>Index</Text>
       <TouchableOpacity onPress={() => toggleDarkMode()}>
-        <Text>Press me</Text>
+        <Text>Toggle Mode</Text>
       </TouchableOpacity>
     </View>
   );
