@@ -3,7 +3,15 @@ import { Tabs } from "expo-router";
 
 const LayoutTab = () => {
   return (
-    <Tabs>
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarLabelStyle: {
+          fontSize: 14,
+          fontWeight: "600",
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
