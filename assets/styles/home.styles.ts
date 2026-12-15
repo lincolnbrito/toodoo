@@ -8,7 +8,6 @@ export const createHomeStyles = (colors: ColorScheme) => {
     },
     safeArea: {
       flex: 1,
-      backgroundColor: colors.bg,
     },
     loadingContainer: {
       flex: 1,

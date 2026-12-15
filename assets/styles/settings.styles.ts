@@ -8,7 +8,6 @@ export const createSettingsStyles = (colors: ColorScheme) => {
     },
     safeArea: {
       flex: 1,
-      backgroundColor: colors.bg,
     },
     header: {
       paddingHorizontal: 24,

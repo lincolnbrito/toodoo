@@ -1,6 +1,7 @@
 import { createHomeStyles } from "@/assets/styles/home.styles";
 import { useTheme } from "@/hooks/useTheme";
-import { Text, TouchableOpacity } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { StatusBar, Text, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const Index = () => {
@@ -9,11 +10,17 @@ const Index = () => {
   const styles = createHomeStyles(colors);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <TouchableOpacity onPress={() => toggleDarkMode()}>
-        <Text>Toggle Mode</Text>
-      </TouchableOpacity>
-    </SafeAreaView>
+    <LinearGradient
+      colors={colors.gradients.background}
+      style={styles.container}
+    >
+      <StatusBar barStyle={colors.statusBarStyle} />
+      <SafeAreaView style={styles.safeArea}>
+        <TouchableOpacity onPress={() => toggleDarkMode()}>
+          <Text>Toggle Mode</Text>
+        </TouchableOpacity>
+      </SafeAreaView>
+    </LinearGradient>
   );
 };
 
