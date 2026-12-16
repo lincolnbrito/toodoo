@@ -28,6 +28,7 @@ const TodoItem = ({ item }: { item: Todo }) => {
   const [isPending, setIsPending] = useState(false);
 
   const toggleTodo = useMutation(api.todos.toggleTodo);
+  const deleteTodo = useMutation(api.todos.deleteTodo);
 
   const handleToggleTodo = async (id: Id<"todos">) => {
     try {
@@ -39,6 +40,17 @@ const TodoItem = ({ item }: { item: Todo }) => {
     } finally {
       setIsPending(false);
     }
+  };
+
+  const handleDeleteTodo = async (id: Id<"todos">) => {
+    Alert.alert("Delete Todo", "Are you sure youn want to delete this todo?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Delete",
+        style: "destructive",
+        onPress: () => deleteTodo({ id }),
+      },
+    ]);
   };
 
   return (
@@ -99,7 +111,10 @@ const TodoItem = ({ item }: { item: Todo }) => {
                 <Ionicons name="pencil" size={18} color="#FFF" />
               </LinearGradient>
             </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.8}>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={() => handleDeleteTodo(item._id)}
+            >
               <LinearGradient
                 colors={colors.gradients.danger}
                 style={styles.actionButton}
