@@ -109,7 +109,12 @@ const TodoItem = ({
               readOnly={isPending}
             />
             <View style={styles.editButtons}>
-              <TouchableOpacity onPress={onSave} activeOpacity={0.8}>
+              <TouchableOpacity
+                onPress={onSave}
+                activeOpacity={0.8}
+                disabled={text === item.text}
+                style={{ opacity: text === item.text ? 0.1 : 1 }}
+              >
                 <LinearGradient
                   colors={colors.gradients.success}
                   style={styles.editButton}
@@ -143,7 +148,7 @@ const TodoItem = ({
                 },
               ]}
             >
-              {item.text} {isEditing && "EDIT"}
+              {item.text}
             </Text>
 
             <View style={styles.todoActions}>
