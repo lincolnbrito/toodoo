@@ -11,10 +11,12 @@ const TodoInput = () => {
   const { colors } = useTheme();
   const styles = createHomeStyles(colors);
   const [text, setText] = useState("");
+  const [isPending, setIsPending] = useState(false);
 
   const addTodo = useMutation(api.todos.addTodo);
 
   const handleAddTodo = async () => {
+    setIsPending(true);
     if (text.trim() !== "") {
       try {
         await addTodo({ text: text.trim() });
@@ -22,6 +24,8 @@ const TodoInput = () => {
       } catch (error) {
         Alert.alert("Error", "Failed to add todo. Please try again.");
         console.error("Error adding todo:", error);
+      } finally {
+        setIsPending(false);
       }
     }
   };
@@ -41,7 +45,7 @@ const TodoInput = () => {
         <TouchableOpacity
           style={styles.addButton}
           onPress={handleAddTodo}
-          disabled={text.trim() === ""}
+          disabled={isPending || text.trim() === ""}
           activeOpacity={0.8}
         >
           <LinearGradient
