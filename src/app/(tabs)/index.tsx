@@ -15,6 +15,7 @@ import {
   FlatList,
   StatusBar,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -22,35 +23,45 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 type Todo = Doc<"todos">;
 
-const TodoItem = ({ item }: { item: Todo }) => {
+type TodoItemProps = {
+  item: Todo;
+  handleToggle: (id: Id<"todos">) => Promise<void>;
+  handleDelete: (id: Id<"todos">) => Promise<void>;
+  handleEdit: (id: Id<"todos">) => void;
+  handleCancelEdit: () => void;
+  handleSave: (id: Id<"todos">, text: string) => Promise<void>;
+  isEditing?: boolean;
+};
+
+const TodoItem = ({
+  item,
+  handleToggle,
+  handleDelete,
+  handleEdit,
+  handleCancelEdit,
+  handleSave,
+  isEditing = false,
+}: TodoItemProps) => {
   const { colors } = useTheme();
   const styles = createHomeStyles(colors);
   const [isPending, setIsPending] = useState(false);
+  const [text, setText] = useState(item.text);
 
-  const toggleTodo = useMutation(api.todos.toggleTodo);
-  const deleteTodo = useMutation(api.todos.deleteTodo);
-
-  const handleToggleTodo = async (id: Id<"todos">) => {
-    try {
-      setIsPending(true);
-      await toggleTodo({ id });
-    } catch (error) {
-      console.log("Error toggling todo", error);
-      Alert.alert("Error", "Failed to toggle todo");
-    } finally {
-      setIsPending(false);
-    }
+  const onSave = async () => {
+    setIsPending(true);
+    await handleSave(item._id, text);
+    setIsPending(false);
   };
 
-  const handleDeleteTodo = async (id: Id<"todos">) => {
-    Alert.alert("Delete Todo", "Are you sure youn want to delete this todo?", [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Delete",
-        style: "destructive",
-        onPress: () => deleteTodo({ id }),
-      },
-    ]);
+  const onCancel = () => {
+    setText(item.text);
+    handleCancelEdit();
+  };
+
+  const onToggle = async () => {
+    setIsPending(true);
+    await handleToggle(item._id);
+    setIsPending(false);
   };
 
   return (
@@ -64,9 +75,7 @@ const TodoItem = ({ item }: { item: Todo }) => {
         <TouchableOpacity
           style={styles.checkbox}
           activeOpacity={0.7}
-          onPress={() => {
-            handleToggleTodo(item._id);
-          }}
+          onPress={onToggle}
           disabled={isPending}
         >
           <LinearGradient
@@ -88,50 +97,129 @@ const TodoItem = ({ item }: { item: Todo }) => {
           </LinearGradient>
         </TouchableOpacity>
 
-        <View style={styles.todoTextContainer}>
-          <Text
-            style={[
-              styles.todoText,
-              item.isCompleted && {
-                textDecorationLine: "line-through",
-                color: colors.textMuted,
-                opacity: 0.6,
-              },
-            ]}
-          >
-            {item.text}
-          </Text>
+        {isEditing ? (
+          <View style={styles.editContainer}>
+            <TextInput
+              style={styles.editInput}
+              value={text}
+              onChangeText={setText}
+              autoFocus
+              placeholder="Edit your todo..."
+              placeholderTextColor={colors.textMuted}
+              readOnly={isPending}
+            />
+            <View style={styles.editButtons}>
+              <TouchableOpacity onPress={onSave} activeOpacity={0.8}>
+                <LinearGradient
+                  colors={colors.gradients.success}
+                  style={styles.editButton}
+                >
+                  <Ionicons name="checkmark" size={16} color="#FFF" />
+                  <Text style={styles.editButtonText}>Save</Text>
+                </LinearGradient>
+              </TouchableOpacity>
 
-          <View style={styles.todoActions}>
-            <TouchableOpacity activeOpacity={0.8}>
-              <LinearGradient
-                colors={colors.gradients.warning}
-                style={styles.actionButton}
-              >
-                <Ionicons name="pencil" size={18} color="#FFF" />
-              </LinearGradient>
-            </TouchableOpacity>
-            <TouchableOpacity
-              activeOpacity={0.8}
-              onPress={() => handleDeleteTodo(item._id)}
-            >
-              <LinearGradient
-                colors={colors.gradients.danger}
-                style={styles.actionButton}
-              >
-                <Ionicons name="trash" size={18} color="#FFF" />
-              </LinearGradient>
-            </TouchableOpacity>
+              <TouchableOpacity onPress={onCancel} activeOpacity={0.8}>
+                <LinearGradient
+                  colors={colors.gradients.muted}
+                  style={styles.editButton}
+                >
+                  <Ionicons name="checkmark" size={16} color="#FFF" />
+                  <Text style={styles.editButtonText}>Cancel</Text>
+                </LinearGradient>
+              </TouchableOpacity>
+              {isPending && <Text style={styles.editButtonText}>Aguarde</Text>}
+            </View>
           </View>
-        </View>
+        ) : (
+          <View style={styles.todoTextContainer}>
+            <Text
+              style={[
+                styles.todoText,
+                item.isCompleted && {
+                  textDecorationLine: "line-through",
+                  color: colors.textMuted,
+                  opacity: 0.6,
+                },
+              ]}
+            >
+              {item.text} {isEditing && "EDIT"}
+            </Text>
+
+            <View style={styles.todoActions}>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => handleEdit(item._id)}
+              >
+                <LinearGradient
+                  colors={colors.gradients.warning}
+                  style={styles.actionButton}
+                >
+                  <Ionicons name="pencil" size={18} color="#FFF" />
+                </LinearGradient>
+              </TouchableOpacity>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => {
+                  setIsPending(true);
+                  handleDelete(item._id);
+                  setIsPending(false);
+                }}
+              >
+                <LinearGradient
+                  colors={colors.gradients.danger}
+                  style={styles.actionButton}
+                >
+                  <Ionicons name="trash" size={18} color="#FFF" />
+                </LinearGradient>
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
       </LinearGradient>
     </View>
   );
 };
 
 const Index = () => {
-  const { toggleDarkMode, colors } = useTheme();
+  const { colors } = useTheme();
   const styles = createHomeStyles(colors);
+
+  const [editingId, setEditingId] = useState<Id<"todos"> | null>(null);
+
+  const toggleTodo = useMutation(api.todos.toggleTodo);
+  const deleteTodo = useMutation(api.todos.deleteTodo);
+  const updateTodo = useMutation(api.todos.updateTodo);
+
+  const handleToggleTodo = async (id: Id<"todos">) => {
+    try {
+      await toggleTodo({ id });
+    } catch (error) {
+      console.log("Error toggling todo", error);
+      Alert.alert("Error", "Failed to toggle todo");
+    }
+  };
+
+  const handleDeleteTodo = async (id: Id<"todos">) => {
+    Alert.alert("Delete Todo", "Are you sure youn want to delete this todo?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Delete",
+        style: "destructive",
+        onPress: () => deleteTodo({ id }),
+      },
+    ]);
+  };
+
+  const handleSaveTodo = async (id: Id<"todos">, text: string) => {
+    try {
+      await updateTodo({ id, text: text.trim() });
+      setEditingId(null);
+    } catch (error) {
+      console.log("Error save todo", error);
+      Alert.alert("Error", "Failed to save todo");
+    }
+  };
 
   const todos = useQuery(api.todos.getTodos);
   const isLoading = todos === undefined;
@@ -149,7 +237,17 @@ const Index = () => {
         <TodoInput />
         <FlatList
           data={todos}
-          renderItem={({ item }) => <TodoItem item={item} />}
+          renderItem={({ item }) => (
+            <TodoItem
+              item={item}
+              handleToggle={handleToggleTodo}
+              handleDelete={handleDeleteTodo}
+              handleEdit={(id) => setEditingId(id)}
+              handleCancelEdit={() => setEditingId(null)}
+              handleSave={handleSaveTodo}
+              isEditing={editingId === item._id}
+            />
+          )}
           keyExtractor={(item) => item._id}
           style={styles.todoList}
           contentContainerStyle={styles.todoListContent}
