@@ -128,7 +128,7 @@ const Index = () => {
       style={styles.container}
     >
       <StatusBar barStyle={colors.statusBarStyle} />
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={styles.safeArea} edges={["top"]}>
         <Header />
         <TodoInput />
         <FlatList
