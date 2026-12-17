@@ -1,16 +1,14 @@
 import { createSettingsStyles } from "@/assets/styles/settings.styles";
+import Preferences from "@/components/Preferences";
 import ProgressStats from "@/components/ProgressStats";
 import { useTheme } from "@/hooks/useTheme";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { LinearGradient } from "expo-linear-gradient";
-import { useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, StatusBar, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const Settings = () => {
-  const { colors, isDarkMode, toggleDarkMode } = useTheme();
-  const [isAutoSync, setIsAutoSync] = useState(true);
-  const [isNotificationsEnabled, setNotificationsEnabled] = useState(true);
+  const { colors } = useTheme();
 
   const styles = createSettingsStyles(colors);
 
@@ -19,6 +17,7 @@ const Settings = () => {
       colors={colors.gradients.background}
       style={styles.container}
     >
+      <StatusBar barStyle={colors.statusBarStyle} />
       <SafeAreaView style={styles.safeArea}>
         {/* Header */}
         <View style={styles.header}>
@@ -40,6 +39,8 @@ const Settings = () => {
           showsVerticalScrollIndicator={false}
         >
           <ProgressStats />
+
+          <Preferences />
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>
