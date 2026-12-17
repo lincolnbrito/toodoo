@@ -17,6 +17,7 @@ Os dados são armazenados no **Convex**, que fornece a camada de banco de dados 
 ## Funcionalidades
 
 ### Tarefas
+
 - Criar tarefas.
 - Listar tarefas cadastradas.
 - Marcar tarefas como concluídas ou reabrir tarefas concluídas.
@@ -25,12 +26,14 @@ Os dados são armazenados no **Convex**, que fornece a camada de banco de dados 
 - Exibir um estado vazio quando ainda não existem tarefas.
 
 ### Acompanhamento
+
 - Exibir o total de tarefas.
 - Exibir quantas tarefas foram concluídas e quantas continuam ativas.
 - Mostrar o percentual de conclusão na tela inicial.
 - Atualizar os indicadores com base nos dados retornados pelo Convex.
 
 ### Preferências e aparência
+
 - Alternar entre tema claro e escuro.
 - Persistir a preferência de tema localmente com AsyncStorage.
 - Disponibilizar uma área de configurações com estatísticas e preferências.
@@ -40,17 +43,17 @@ Os dados são armazenados no **Convex**, que fornece a camada de banco de dados 
 
 ## Stack tecnológica
 
-| Tecnologia | Utilização |
-| --- | --- |
-| [React Native](https://reactnative.dev/) | Construção da interface mobile. |
-| [Expo](https://expo.dev/) | Plataforma e ferramentas de desenvolvimento e execução do aplicativo. |
-| [Expo Router](https://docs.expo.dev/router/introduction/) | Navegação baseada na estrutura de arquivos. |
-| [TypeScript](https://www.typescriptlang.org/) | Tipagem estática do código. |
-| [Convex](https://www.convex.dev/) | Backend, banco de dados e sincronização reativa dos dados. |
-| [AsyncStorage](https://react-native-async-storage.github.io/async-storage/) | Persistência local da preferência de tema. |
-| [Expo Linear Gradient](https://docs.expo.dev/versions/latest/sdk/linear-gradient/) | Gradientes utilizados na interface. |
-| [React Native Vector Icons](https://github.com/oblador/react-native-vector-icons) | Ícones da aplicação (Ionicons). |
-| [React Native Safe Area Context](https://github.com/th3rdwave/react-native-safe-area-context) | Tratamento das áreas seguras da tela. |
+| Tecnologia                                                                                    | Utilização                                                            |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [React Native](https://reactnative.dev/)                                                      | Construção da interface mobile.                                       |
+| [Expo](https://expo.dev/)                                                                     | Plataforma e ferramentas de desenvolvimento e execução do aplicativo. |
+| [Expo Router](https://docs.expo.dev/router/introduction/)                                     | Navegação baseada na estrutura de arquivos.                           |
+| [TypeScript](https://www.typescriptlang.org/)                                                 | Tipagem estática do código.                                           |
+| [Convex](https://www.convex.dev/)                                                             | Backend, banco de dados e sincronização reativa dos dados.            |
+| [AsyncStorage](https://react-native-async-storage.github.io/async-storage/)                   | Persistência local da preferência de tema.                            |
+| [Expo Linear Gradient](https://docs.expo.dev/versions/latest/sdk/linear-gradient/)            | Gradientes utilizados na interface.                                   |
+| [React Native Vector Icons](https://github.com/oblador/react-native-vector-icons)             | Ícones da aplicação (Ionicons).                                       |
+| [React Native Safe Area Context](https://github.com/th3rdwave/react-native-safe-area-context) | Tratamento das áreas seguras da tela.                                 |
 
 ### Principais dependências
 
@@ -97,9 +100,9 @@ toodoo/
 
 O schema atual do Convex define a tabela `todos` com os seguintes campos:
 
-| Campo | Tipo | Descrição |
-| --- | --- | --- |
-| `text` | `string` | Texto/descrição da tarefa. |
+| Campo         | Tipo      | Descrição                         |
+| ------------- | --------- | --------------------------------- |
+| `text`        | `string`  | Texto/descrição da tarefa.        |
 | `isCompleted` | `boolean` | Indica se a tarefa foi concluída. |
 
 O Convex também mantém os campos de sistema de cada documento, como o identificador `_id`.
@@ -108,14 +111,14 @@ O Convex também mantém os campos de sistema de cada documento, como o identifi
 
 As operações de tarefas estão implementadas em `convex/todos.ts`:
 
-| Função | Tipo | Responsabilidade |
-| --- | --- | --- |
-| `getTodos` | Query | Lista as tarefas, ordenadas pelas mais recentes primeiro. |
-| `addTodo` | Mutation | Cria uma tarefa como não concluída. |
-| `toggleTodo` | Mutation | Alterna o estado de conclusão. |
-| `updateTodo` | Mutation | Atualiza o texto de uma tarefa. |
-| `deleteTodo` | Mutation | Exclui uma tarefa pelo identificador. |
-| `deleteAllTodos` | Mutation | Exclui todas as tarefas. |
+| Função                | Tipo              | Responsabilidade                                                      |
+| --------------------- | ----------------- | --------------------------------------------------------------------- |
+| `getTodos`            | Query             | Lista as tarefas, ordenadas pelas mais recentes primeiro.             |
+| `addTodo`             | Mutation          | Cria uma tarefa como não concluída.                                   |
+| `toggleTodo`          | Mutation          | Alterna o estado de conclusão.                                        |
+| `updateTodo`          | Mutation          | Atualiza o texto de uma tarefa.                                       |
+| `deleteTodo`          | Mutation          | Exclui uma tarefa pelo identificador.                                 |
+| `deleteAllTodos`      | Mutation          | Exclui todas as tarefas.                                              |
 | `deleteAllTodosBatch` | Internal mutation | Remove tarefas em lotes, agendando novas execuções quando necessário. |
 
 ## Pré-requisitos
@@ -152,11 +155,11 @@ cp .env.example .env.local
 
 O projeto utiliza as variáveis abaixo:
 
-| Variável | Descrição |
-| --- | --- |
-| `CONVEX_DEPLOYMENT` | Identificador do deployment usado pela CLI do Convex. |
-| `EXPO_PUBLIC_CONVEX_URL` | URL pública do deployment Convex, usada pelo aplicativo cliente. |
-| `EXPO_PUBLIC_CONVEX_SITE_URL` | URL HTTP do deployment Convex, quando aplicável. |
+| Variável                      | Descrição                                                        |
+| ----------------------------- | ---------------------------------------------------------------- |
+| `CONVEX_DEPLOYMENT`           | Identificador do deployment usado pela CLI do Convex.            |
+| `EXPO_PUBLIC_CONVEX_URL`      | URL pública do deployment Convex, usada pelo aplicativo cliente. |
+| `EXPO_PUBLIC_CONVEX_SITE_URL` | URL HTTP do deployment Convex, quando aplicável.                 |
 
 Inicialize o ambiente de desenvolvimento do Convex:
 
@@ -186,22 +189,14 @@ npm run web
 
 ## Scripts disponíveis
 
-| Comando | Descrição |
-| --- | --- |
-| `npm start` | Inicia o servidor de desenvolvimento Expo. |
-| `npm run android` | Inicia o Expo direcionado ao Android. |
-| `npm run ios` | Inicia o Expo direcionado ao iOS. |
-| `npm run web` | Inicia a versão web. |
-| `npm run lint` | Executa o comando de lint configurado pelo Expo. |
-| `npm run reset-project` | Executa o script de reset do projeto Expo. |
-
-## Imagens
-
-As capturas de tela utilizadas neste README ficam versionadas no diretório [`docs/`](./docs):
-
-- [01.png](./docs/01.png)
-- [02.png](./docs/02.png)
-- [03.png](./docs/03.png)
+| Comando                 | Descrição                                        |
+| ----------------------- | ------------------------------------------------ |
+| `npm start`             | Inicia o servidor de desenvolvimento Expo.       |
+| `npm run android`       | Inicia o Expo direcionado ao Android.            |
+| `npm run ios`           | Inicia o Expo direcionado ao iOS.                |
+| `npm run web`           | Inicia a versão web.                             |
+| `npm run lint`          | Executa o comando de lint configurado pelo Expo. |
+| `npm run reset-project` | Executa o script de reset do projeto Expo.       |
 
 ## Estado atual e possíveis evoluções
 
